@@ -268,10 +268,10 @@ const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelecto
 const heroImgs=$$('.hero img'),t0=performance.now(),tot=heroImgs.length;let done=0,shown=0,st=0;
 heroImgs.forEach(i=>{const f=()=>{done++};if(i.complete)f();else{i.addEventListener('load',f);i.addEventListener('error',f)}});
 const ln=$('#ln'),lb=$('#loader .bar i');
-(function tick(){const target=Math.min(100,done/tot*100,(performance.now()-t0)/9);shown+=(target-shown)*.12;if(target>=100&&shown>99.4)shown=100;
+const lt=setInterval(()=>{const el=performance.now()-t0,target=el>6000?100:Math.min(100,done/tot*100,el/12);shown+=(target-shown)*.18;if(target>=100&&shown>99)shown=100;
  ln.textContent=Math.round(shown);lb.style.transform=`scaleX(${shown/100})`;
- if(shown<100&&performance.now()-t0<9000)return requestAnimationFrame(tick);
- $('#loader').classList.add('out');setTimeout(()=>{document.body.classList.add('ready');st=performance.now()},250);setTimeout(()=>$('#loader').remove(),1300)})();
+ if(shown<100)return;clearInterval(lt);
+ $('#loader').classList.add('out');setTimeout(()=>{document.body.classList.add('ready');st=performance.now()},250);setTimeout(()=>$('#loader').remove(),1300)},30);
 /* nube de fotos en 3D: entran desde el fondo, siguen al ratón y al bajar pasan junto a la cámara */
 const cloud=$('#cloud'),htxt=$('.htxt'),phs=$$('.ph',cloud);let mx=0,my=0,cx=0,cy=0;
 phs.forEach((p,i)=>{p._z=+p.dataset.z;p._d=i*.09});
