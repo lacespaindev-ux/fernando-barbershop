@@ -5,22 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Fernando Barbershop · Barbería en Gijón</title>
-<meta name="claude:search" content="Web de muestra para una barbería de barrio: portada editorial con el nombre en serif grande y fotos de cortes flotando en profundidad, galería de trabajos, carta de precios con reserva, reseñas, horario y mapa. Estética crema, negro y burdeos, tipo revista de moda masculina.">
+<meta name="claude:search" content="Web de muestra para una barbería de barrio: portada editorial con el nombre en serif grande y símbolos de barbería en 3D, galería de trabajos, carta de precios con reserva, reseñas, horario y mapa. Estética granate y blanco como la fachada del local, con los símbolos de la barbería en 3D.">
 <meta name="description" content="Barbería en Gijón. Corte, barba y afeitado con cita previa. Calle Julio 45, bajo.">
-<meta name="theme-color" content="#eeeae3">
+<meta name="theme-color" content="#7d1d29">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/fade.webp"><link rel="preload" as="image" href="img/ia-interior.webp">
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300..600;1,300..500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
-:root{--paper:#eeeae3;--ink:#151311;--bur:#7b1b27;--mut:#6f6a63;--line:rgba(21,19,17,.15);--pad:clamp(20px,5.5vw,84px);--ease:cubic-bezier(.7,0,.15,1);--out:cubic-bezier(.16,1,.3,1)}
+:root{--paper:#fbf8f5;--ink:#2b0d12;--bur:#7d1d29;--bur2:#5e141e;--pink:#f2c9cf;--mut:#7a6a6c;--line:rgba(125,29,41,.18);--pad:clamp(20px,5.5vw,84px);--ease:cubic-bezier(.7,0,.15,1);--out:cubic-bezier(.16,1,.3,1)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
-h1,h2,h3{font-family:"Bodoni Moda",Didot,"Times New Roman",serif;font-weight:400}
-h2{font-size:clamp(44px,7vw,112px);line-height:.95;letter-spacing:-.02em;text-transform:uppercase}
-h2 i,h1 i{font-style:italic;text-transform:none;letter-spacing:-.01em}
+h1,h2,h3{font-family:Jost,"Century Gothic",sans-serif;font-weight:400}
+h2{font-size:clamp(40px,6.2vw,100px);line-height:1;font-weight:300;letter-spacing:.01em;text-transform:uppercase}
+h2 i,h1 i{font-style:normal;font-weight:500;color:var(--bur)}
+.carta h2 i,.visita h2 i,.mani h2 i{color:var(--pink)}
 .lab{font:500 11px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase}
 section{padding:clamp(90px,12vw,170px) var(--pad)}
 .btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:99px;border:1px solid currentColor;font:500 12px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;transition:background .35s,color .35s,transform .35s var(--out)}
@@ -33,101 +34,100 @@ section{padding:clamp(90px,12vw,170px) var(--pad)}
 <body>
 
 <style>
-#loader{position:fixed;inset:0;z-index:100;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:space-between;padding:var(--pad);transition:transform 1.2s var(--ease)}
+#loader{position:fixed;inset:0;z-index:100;background:var(--bur);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:var(--pad);transition:transform 1.2s var(--ease)}
 #loader.out{transform:translateY(-100%)}
 #loader .top{display:flex;justify-content:space-between}
-#loader .n{font:400 clamp(90px,22vw,300px)/.8 "Bodoni Moda",serif;letter-spacing:-.04em;text-align:right}
-#loader .bar{height:1px;background:rgba(238,234,227,.2);margin-top:20px}#loader .bar i{display:block;height:100%;background:var(--paper);transform-origin:0;transform:scaleX(0)}
+#loader .n{font:200 clamp(90px,22vw,300px)/.8 Jost,sans-serif;letter-spacing:.01em;text-align:right}
+#loader .bar{height:1px;background:rgba(255,255,255,.25);margin-top:20px}#loader .bar i{display:block;height:100%;background:var(--paper);transform-origin:0;transform:scaleX(0)}
 </style>
 <div id="loader" aria-hidden="true"><div class="top lab"><span>Fernando Barbershop</span><span>Gijón</span></div><div><div class="n"><span id="ln">0</span></div><div class="bar"><i></i></div></div></div>
 
 <style>
-header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:max(18px,env(safe-area-inset-top)) var(--pad) 16px;transition:background .4s,transform .5s var(--ease)}
-header.solid{background:rgba(238,234,227,.86);backdrop-filter:blur(14px)}
-header.hide{transform:translateY(-110%)}
-.logo{font:500 18px/1 "Bodoni Moda",serif;letter-spacing:.06em;text-transform:uppercase}.logo small{display:block;font:500 8.5px Inter;letter-spacing:.5em;margin-top:5px}
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:max(14px,env(safe-area-inset-top)) var(--pad) 14px;background:var(--paper);color:var(--ink);transition:transform .5s var(--ease);filter:drop-shadow(0 6px 10px rgba(60,10,18,.18))}
+header::after{content:"";position:absolute;left:0;right:0;top:100%;height:13px;background:radial-gradient(circle at 13px 0,var(--paper) 12.5px,transparent 13px) 0 0/26px 13px repeat-x}
+header.hide{transform:translateY(-130%)}
+.logo{display:flex;align-items:center;gap:12px;font:400 19px/1 Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase}.logo small{display:block;font:400 8.5px Jost;letter-spacing:.62em;margin-top:5px}
+.logo svg{width:34px;height:34px}
 header nav{display:flex;gap:30px;align-items:center}
-header nav a:not(.btn){font:500 11px Inter;letter-spacing:.2em;text-transform:uppercase;opacity:.7;transition:opacity .2s}header nav a:not(.btn):hover{opacity:1}
+header nav a:not(.btn){font:500 11px Inter;letter-spacing:.2em;text-transform:uppercase;opacity:.75;transition:opacity .2s}header nav a:not(.btn):hover{opacity:1}
 header .btn{height:42px;padding:0 20px}
-@media(max-width:900px){header nav a:not(.btn){display:none}}
+@media(max-width:900px){header nav a:not(.btn){display:none}.logo svg{width:28px;height:28px}}
 </style>
-<header><a class="logo" href="#top">Fernando<small>Barbershop</small></a>
+<header><a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><path d="M4 6h2v6l-2-3zM8 6h2v10l-2-3zM12 6h2v14l-2-3zM26 6h2v14l-2 3zM30 6h2v10l-2 3zM34 6h2v6l-2 3zM16 6h2v15h-2zM22 6h2v15h-2z" opacity=".55"/></g><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l20 22M34 6L14 28"/><circle cx="11" cy="32" r="4"/><circle cx="29" cy="32" r="4"/></g></svg><span>Fernando<small>Barbershop</small></span></a>
 <nav><a href="#trabajos">Trabajos</a><a href="#carta">Precios</a><a href="#resenas">Reseñas</a><a href="#visita">Visítanos</a><a class="btn fill" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener">Reservar</a></nav></header>
 
 <main id="top">
 <style>
-.hero{position:relative;height:100svh;min-height:640px;padding:0;overflow:hidden;perspective:1100px}
-.cloud{position:absolute;inset:0;z-index:1;transform-style:preserve-3d;will-change:transform}
-.ph{position:absolute;transform-style:preserve-3d;will-change:transform,opacity;opacity:0}
-.ph img{width:100%;aspect-ratio:var(--r,4/5);object-fit:cover;box-shadow:0 30px 60px -28px rgba(21,19,17,.55)}
-.htxt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:5;pointer-events:none}
-.hero h1{font-size:clamp(58px,10.4vw,170px);line-height:.86;letter-spacing:-.035em;text-transform:uppercase}
-.hero h1 span{display:block;overflow:hidden;padding-bottom:.04em}
-.hero h1 span b{display:block;font-weight:400;transform:translateY(105%);transition:transform 1.4s var(--out)}
+.hero{position:relative;height:100svh;min-height:640px;padding:0;overflow:hidden;background:var(--bur);color:#fff}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 70px,transparent 70px 210px);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 52%,rgba(255,255,255,.07),transparent 70%),linear-gradient(to top,rgba(40,5,10,.45),transparent 35%);pointer-events:none}
+#stage{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity 1.2s}#stage.on{opacity:1}#stage canvas{display:block;width:100%;height:100%}
+.htxt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:3;pointer-events:none;padding-top:40px}
+.hero h1{font-weight:300;text-transform:uppercase;line-height:.9}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span b{display:block;font-weight:300;transform:translateY(105%);transition:transform 1.4s var(--out)}
 .hero h1 span+span b{transition-delay:.12s}
 .ready .hero h1 span b{transform:none}
-.hero h1 i{font-size:.36em;display:block;color:var(--bur);margin-top:.25em;letter-spacing:0}
-.hsub{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:26px;pointer-events:auto;opacity:0;transform:translateY(16px);transition:1.2s .5s var(--out)}
+.hero h1 .t1 b{font-size:clamp(62px,10.5vw,176px);letter-spacing:.04em}
+.hero h1 .t2 b{font-size:clamp(17px,2.35vw,40px);letter-spacing:.72em;margin-top:.5em;padding-left:.72em}
+.rule{width:min(560px,70vw);height:1px;background:rgba(255,255,255,.55);margin:26px auto 0;transform:scaleX(0);transition:transform 1.4s .3s var(--out)}.ready .rule{transform:none}
+.hsub{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:24px;pointer-events:auto;opacity:0;transform:translateY(16px);transition:1.2s .5s var(--out)}
 .ready .hsub{opacity:1;transform:none}
-.hsub p{max-width:420px;color:var(--mut)}
+.hsub p{max-width:430px;color:rgba(255,255,255,.82)}
 .hsub .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.hfoot{position:absolute;left:var(--pad);right:var(--pad);bottom:22px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:20px;opacity:0;transition:opacity 1s .9s}
+.hero .btn{color:#fff}.hero .btn.fill{background:#fff;border-color:#fff;color:var(--bur)}.hero .btn.fill:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.hfoot{position:absolute;left:var(--pad);right:var(--pad);bottom:22px;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:20px;opacity:0;transition:opacity 1s .9s;color:rgba(255,255,255,.9)}
 .ready .hfoot{opacity:1}
-.now{display:inline-flex;align-items:center;gap:9px}.now i{width:7px;height:7px;border-radius:50%;background:var(--bur)}.now.open i{background:#2f9e5b;box-shadow:0 0 0 4px rgba(47,158,91,.18)}
-.stars{color:var(--bur);letter-spacing:.12em}
-@media(max-width:900px){.hero h1{font-size:clamp(48px,15vw,96px)}.hsub p{font-size:15px;padding:0 24px}.hfoot{font-size:10px;letter-spacing:.14em}.hide-m,.m-hide{display:none!important}}
+.now{display:inline-flex;align-items:center;gap:9px}.now i{width:7px;height:7px;border-radius:50%;background:var(--pink)}.now.open i{background:#6fe39b;box-shadow:0 0 0 4px rgba(111,227,155,.2)}
+.stars{color:var(--bur);letter-spacing:.12em}.hero .stars{color:#fff}
+@media(max-width:900px){.hero h1 .t1 b{font-size:clamp(46px,14.5vw,90px)}.hero h1 .t2 b{font-size:13.5px}.hsub p{font-size:15px;padding:0 24px}.hfoot{font-size:10px;letter-spacing:.14em}.hide-m{display:none!important}.hero::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 34px,transparent 34px 100px)}}
 </style>
 <section class="hero">
-<div class="cloud" id="cloud">
- <figure class="ph" data-z="60" style="left:4%;top:15%;width:clamp(105px,11.5vw,180px)"><img src="img/fade.webp" alt="Degradado con textura"></figure>
- <figure class="ph" data-z="-80" style="right:3%;top:15%;width:clamp(140px,17vw,260px);--r:16/9"><img src="img/ia-interior.webp" alt=""><span class="ia">IA</span></figure>
- <figure class="ph" data-z="110" style="left:7%;bottom:12%;width:clamp(95px,10vw,160px)"><img src="img/sillon.webp" alt="Skin fade con raya en el sillón"></figure>
- <figure class="ph" data-z="40" style="right:7%;bottom:12%;width:clamp(95px,10vw,155px)"><img src="img/canas.webp" alt="Corte con canas"></figure>
- <figure class="ph m-hide" data-z="-60" style="left:19%;top:5%;width:clamp(110px,10vw,160px);--r:16/9"><img src="img/ia-herramientas.webp" alt=""><span class="ia">IA</span></figure>
- <figure class="ph m-hide" data-z="-40" style="right:22%;bottom:5%;width:clamp(70px,6.5vw,100px);--r:1"><img src="img/platino.webp" alt="Platino"></figure>
-</div>
-<div class="htxt"><p class="lab" style="margin-bottom:22px;opacity:.7">Barbería · Gijón</p>
-<h1><span><b>Fernando</b></span><span><b>Barbershop</b></span><span><b><i>con cita, sin prisa</i></b></span></h1>
-<div class="hsub"><p>Corte, barba y afeitado a la antigua, con el detalle de siempre. En la calle Julio.</p>
+<div id="stage" aria-hidden="true"></div>
+<div class="htxt"><p class="lab" style="margin-bottom:24px;opacity:.8">Barbería · Gijón · Calle Julio</p>
+<h1><span class="t1"><b>Fernando</b></span><span class="t2"><b>Barbershop</b></span></h1><div class="rule"></div>
+<div class="hsub"><p>Corte, barba y afeitado a la antigua, con el detalle de siempre. Caballeros y niños, con cita previa.</p>
 <div class="row"><a class="btn fill" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener">Reservar cita</a><a class="btn" href="#carta">Ver precios</a></div></div></div>
-<div class="hfoot lab"><a href="#visita" class="now" id="now"><i></i><span>Horario</span></a><span class="hide-m">C/ Julio 45 · Gijón</span><a href="#resenas"><span class="stars">★★★★★</span> 5,0 · 208 reseñas</a></div>
+<div class="hfoot lab"><a href="#visita" class="now" id="now"><i></i><span>Horario</span></a><span class="hide-m">985 15 21 13</span><a href="#resenas"><span class="stars">★★★★★</span> 5,0 · 208 reseñas</a></div>
 </section>
+<div class="stripes" aria-hidden="true"></div>
 
 <style>
+.stripes{height:64px;background:repeating-linear-gradient(90deg,var(--bur) 0 46px,var(--paper) 46px 70px)}
 .marq{overflow:hidden;padding:clamp(30px,5vw,60px) 0;border-block:1px solid var(--line);white-space:nowrap}
-.marq div{display:inline-block;font:400 clamp(60px,11vw,170px)/1 "Bodoni Moda",serif;letter-spacing:-.03em;text-transform:uppercase;animation:mq 40s linear infinite}
-.marq span{margin:0 .25em}.marq em{color:var(--bur)}.marq s{text-decoration:none;font-size:.4em;vertical-align:middle;color:var(--bur)}
+.marq div{display:inline-block;color:var(--ink);font:300 clamp(60px,11vw,170px)/1 Jost,sans-serif;letter-spacing:.01em;text-transform:uppercase;animation:mq 40s linear infinite}
+.marq span{margin:0 .25em}.marq em{color:var(--bur);font-weight:500}.marq s{text-decoration:none;font-size:.4em;vertical-align:middle;color:var(--bur)}
 @keyframes mq{to{transform:translateX(-50%)}}
 </style>
 <div class="marq" aria-hidden="true"><div><span>Corte</span><s>✦</s><span><em>barba</em></span><s>✦</s><span>afeitado</span><s>✦</s><span><em>oficio</em></span><s>✦</s><span>Corte</span><s>✦</s><span><em>barba</em></span><s>✦</s><span>afeitado</span><s>✦</s><span><em>oficio</em></span><s>✦</s></div></div>
 
 <style>
-.mani{background:var(--ink);color:var(--paper);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:center}
-.mani .lab{color:#c9b9a6}
-.say{font:400 clamp(30px,3.6vw,56px)/1.12 "Bodoni Moda",serif;letter-spacing:-.015em;margin-top:26px}
-.say span{opacity:.18;transition:opacity .4s}.say span.lit{opacity:1}.say em{color:#d99aa3}
+.mani{background:var(--bur2);color:#fff;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:center}
+.mani .lab{color:var(--pink)}
+.say{font:300 clamp(30px,3.6vw,56px)/1.12 Jost,sans-serif;letter-spacing:.01em;margin-top:26px}
+.say span{opacity:.18;transition:opacity .4s}.say span.lit{opacity:1}.say em{color:var(--pink);font-style:normal;font-weight:500}
 .mani .pics{position:relative;height:clamp(420px,46vw,640px)}
 .mani .pics figure{position:absolute;overflow:hidden}
 .mani .pics img{width:100%;height:100%;object-fit:cover}
-.mani .pics .a{left:0;top:0;width:66%;height:72%}.mani .pics .b{right:0;bottom:0;width:52%;height:52%;border:8px solid var(--ink)}
+.mani .pics .a{left:0;top:0;width:66%;height:72%}.mani .pics .b{right:0;bottom:0;width:52%;height:52%;border:8px solid var(--bur2)}
 @media(max-width:900px){.mani{grid-template-columns:1fr}}
 </style>
 <section class="mani" id="casa">
 <div><p class="lab rv">La casa</p>
 <p class="say" data-words>Un barbero, un sillón y el tiempo que necesite tu corte. Aquí se viene <em>con cita</em> y se sale como tiene que ser: con el cuello limpio, la barba en su sitio y ganas de volver.</p>
-<p class="rv" style="margin-top:34px;color:#b3aaa0;max-width:460px">Fernando dos Santos está al frente de la barbería de la calle Julio y sigue formándose en escuelas y ferias del sector para traer técnicas nuevas a Gijón.</p></div>
+<p class="rv" style="margin-top:34px;color:rgba(255,255,255,.7);max-width:460px">Fernando dos Santos está al frente de la barbería de la calle Julio y sigue formándose en escuelas y ferias del sector para traer técnicas nuevas a Gijón.</p></div>
 <div class="pics"><figure class="a rv"><img src="img/formacion.webp" alt="Fernando cortando en una formación" loading="lazy" data-par></figure><figure class="b rv"><img src="img/ia-afeitado.webp" alt="" loading="lazy" data-par><span class="ia">IA</span></figure></div>
 </section>
 
 <style>
 .works{padding-inline:0;overflow:hidden}
 .whead{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:0 var(--pad)}
-.warr{display:flex;gap:8px}.warr button{width:56px;height:56px;border-radius:50%;border:1px solid var(--ink);background:none;color:var(--ink);font-size:18px;cursor:pointer;transition:.3s}.warr button:hover{background:var(--ink);color:var(--paper)}
+.warr{display:flex;gap:8px}.warr button{width:56px;height:56px;border-radius:50%;border:1px solid var(--bur);background:none;color:var(--bur);font-size:18px;cursor:pointer;transition:.3s}.warr button:hover{background:var(--bur);color:#fff}
 .wtrack{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:clamp(50px,6vw,80px) calc(50vw - min(32vw,180px));perspective:1400px;scrollbar-width:none;cursor:grab}
 .wtrack::-webkit-scrollbar{display:none}
 .wk{flex:0 0 min(64vw,360px);scroll-snap-align:center;transform-style:preserve-3d;transition:transform .12s linear}
 .wk img{width:100%;aspect-ratio:4/5;object-fit:cover;pointer-events:none;box-shadow:0 40px 60px -34px rgba(21,19,17,.6)}
-.wk figcaption{display:flex;gap:12px;align-items:baseline;margin-top:16px;font:italic 400 24px "Bodoni Moda",serif}
+.wk figcaption{display:flex;gap:12px;align-items:baseline;margin-top:16px;font:300 22px Jost,sans-serif;text-transform:uppercase;letter-spacing:.06em}
 .wk figcaption span{font:500 11px Inter;letter-spacing:.2em;color:var(--bur);font-style:normal}
 .wnote{padding:0 var(--pad);color:var(--mut);font-size:13px;text-align:center}
 @media(max-width:900px){.warr{display:none}}
@@ -154,9 +154,9 @@ header .btn{height:42px;padding:0 20px}
 .menu{list-style:none;border-top:1px solid rgba(246,236,230,.25)}
 .menu a{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:baseline;padding:24px 0;border-bottom:1px solid rgba(246,236,230,.25);transition:padding .5s var(--out)}
 .menu a:hover{padding-left:12px}
-.menu h3{font-size:clamp(24px,2.4vw,34px);line-height:1.1}
+.menu h3{font-size:clamp(22px,2.2vw,30px);line-height:1.1;font-weight:300;display:flex;align-items:center;gap:14px}.ico{flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center}.ico svg{width:20px;height:20px}
 .menu .dots{border-bottom:1px dotted rgba(246,236,230,.45);transform:translateY(-6px)}
-.menu .p{font:400 clamp(26px,2.6vw,38px) "Bodoni Moda",serif}
+.menu .p{font:300 clamp(26px,2.6vw,38px) Jost,sans-serif}
 .menu small{grid-column:1/-1;margin-top:-8px;font:500 11px Inter;letter-spacing:.18em;text-transform:uppercase;color:rgba(246,236,230,.6)}
 .menu .top small::after{content:" · El más pedido";color:#fff}
 .carta .btn{margin-top:34px}
@@ -168,15 +168,15 @@ header .btn{height:42px;padding:0 20px}
 <p class="rv">Toca un servicio para ver las horas libres y reservar en Booksy. Se aceptan tarjetas.</p>
 <figure class="rv"><img src="img/ia-herramientas.webp" alt="" loading="lazy"><span class="ia">IA</span></figure></div>
 <div><ul class="menu">
-<li class="rv top"><a href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><h3>Corte de pelo</h3><span class="dots"></span><span class="p">15€</span><small>30 min</small></a></li>
-<li class="rv top"><a href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><h3>Corte y arreglo de barba</h3><span class="dots"></span><span class="p">28€</span><small>1 h</small></a></li>
-<li class="rv"><a href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><h3>Corte, lavado y peinado</h3><span class="dots"></span><span class="p">17€</span><small>30 min</small></a></li>
-<li class="rv"><a href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><h3>Corte, lavado y barba</h3><span class="dots"></span><span class="p">30€</span><small>1 h</small></a></li>
-<li class="rv"><a href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><h3>Afeitado</h3><span class="dots"></span><span class="p">15€</span><small>30 min</small></a></li>
-<li class="rv"><a href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><h3>Corte de barba</h3><span class="dots"></span><span class="p">13€</span><small>30 min</small></a></li>
-<li class="rv"><a href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><h3>Lavado y peinado</h3><span class="dots"></span><span class="p">13€</span><small>30 min</small></a></li>
-<li class="rv"><a href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><h3>Color</h3><span class="dots"></span><span class="p">21€</span><small>1 h</small></a></li>
-<li class="rv"><a href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><h3>Retoque de cuello o patillas</h3><span class="dots"></span><span class="p">10€</span><small>15 min</small></a></li>
+<li class="rv top"><a href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><h3><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 15.5 20 3M16 15.5 4 3"/><circle cx="6.5" cy="18" r="3"/><circle cx="17.5" cy="18" r="3"/></g></svg></i>Corte de pelo</h3><span class="dots"></span><span class="p">15€</span><small>30 min</small></a></li>
+<li class="rv top"><a href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><h3><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9.5 22h5l-.6-4 .8-1.4h-5.4l.8 1.4zM7.8 15.6h8.4c0-4.6-1.3-10-4.2-12.1C9.1 5.6 7.8 11 7.8 15.6z"/></svg></i>Corte y arreglo de barba</h3><span class="dots"></span><span class="p">28€</span><small>1 h</small></a></li>
+<li class="rv"><a href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><h3><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2.5 9.5h19c-.6 5.2-4 8-9.5 8s-8.9-2.8-9.5-8zM8.5 18.2h7V20h-7z"/></svg></i>Corte, lavado y peinado</h3><span class="dots"></span><span class="p">17€</span><small>30 min</small></a></li>
+<li class="rv"><a href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><h3><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9.5 22h5l-.6-4 .8-1.4h-5.4l.8 1.4zM7.8 15.6h8.4c0-4.6-1.3-10-4.2-12.1C9.1 5.6 7.8 11 7.8 15.6z"/></svg></i>Corte, lavado y barba</h3><span class="dots"></span><span class="p">30€</span><small>1 h</small></a></li>
+<li class="rv"><a href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><h3><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2.2 15.2c4.5-1.1 13.3-1.1 18.3 0 1.2.3 1.2 1.8 0 2.1-5 1.1-13.8 1.1-18.3 0-.9-.3-.9-1.8 0-2.1zM14.6 14.1l5.1-9.8 2 1-5 9.3z"/></svg></i>Afeitado</h3><span class="dots"></span><span class="p">15€</span><small>30 min</small></a></li>
+<li class="rv"><a href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><h3><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9.5 22h5l-.6-4 .8-1.4h-5.4l.8 1.4zM7.8 15.6h8.4c0-4.6-1.3-10-4.2-12.1C9.1 5.6 7.8 11 7.8 15.6z"/></svg></i>Corte de barba</h3><span class="dots"></span><span class="p">13€</span><small>30 min</small></a></li>
+<li class="rv"><a href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><h3><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2.5 9.5h19c-.6 5.2-4 8-9.5 8s-8.9-2.8-9.5-8zM8.5 18.2h7V20h-7z"/></svg></i>Lavado y peinado</h3><span class="dots"></span><span class="p">13€</span><small>30 min</small></a></li>
+<li class="rv"><a href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><h3><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2.5 9.5h19c-.6 5.2-4 8-9.5 8s-8.9-2.8-9.5-8zM8.5 18.2h7V20h-7z"/></svg></i>Color</h3><span class="dots"></span><span class="p">21€</span><small>1 h</small></a></li>
+<li class="rv"><a href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><h3><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2.2 15.2c4.5-1.1 13.3-1.1 18.3 0 1.2.3 1.2 1.8 0 2.1-5 1.1-13.8 1.1-18.3 0-.9-.3-.9-1.8 0-2.1zM14.6 14.1l5.1-9.8 2 1-5 9.3z"/></svg></i>Retoque de cuello o patillas</h3><span class="dots"></span><span class="p">10€</span><small>15 min</small></a></li>
 </ul>
 <a class="btn fill rv" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener">Ver horas libres</a></div>
 </section>
@@ -184,12 +184,12 @@ header .btn{height:42px;padding:0 20px}
 <style>
 .rev .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:30px}
 .scores{display:flex;gap:clamp(30px,5vw,80px)}
-.score b{display:block;font:400 clamp(90px,12vw,190px)/.8 "Bodoni Moda",serif;letter-spacing:-.04em;color:var(--bur)}
+.score b{display:block;font:200 clamp(90px,12vw,190px)/.8 Jost,sans-serif;letter-spacing:.01em;color:var(--bur)}
 .score small{display:block;margin-top:14px;color:var(--mut);font-size:13px}
 .quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(50px,7vw,90px);border-top:1px solid var(--line)}
 .quotes figure{padding:34px 30px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:26px}
 .quotes figure:nth-child(3n+1){padding-left:0;border-left:0}
-.quotes blockquote{font:italic 400 clamp(22px,2vw,28px)/1.25 "Bodoni Moda",serif}
+.quotes blockquote{font:300 clamp(20px,1.8vw,25px)/1.35 Jost,sans-serif}
 .quotes figcaption{font:500 11px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
 .rev .more{margin-top:26px;color:var(--mut);font-size:14px}.rev .more a{color:var(--ink);border-bottom:1px solid var(--bur)}
 @media(max-width:900px){.quotes{grid-template-columns:1fr}.quotes figure{padding:28px 0;border-left:0}}
@@ -209,20 +209,20 @@ header .btn{height:42px;padding:0 20px}
 </section>
 
 <style>
-.visita{background:var(--ink);color:var(--paper);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:start}
-.visita .lab{color:#c9b9a6}
-.visita address{font:400 clamp(28px,3vw,42px)/1.15 "Bodoni Moda",serif;font-style:normal;margin-top:26px}
-.visita .tel{display:inline-block;margin-top:18px;font:400 clamp(30px,3.4vw,48px) "Bodoni Moda",serif;border-bottom:1px solid #d99aa3}
-.visita dl{margin-top:36px;border-top:1px solid rgba(238,234,227,.18)}
-.visita dl div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid rgba(238,234,227,.18)}
-.visita dt{color:#b3aaa0}.visita dd{text-align:right}
-.visita dl div.hoy dt,.visita dl div.hoy dd{color:#e8b4bb}.visita dl div.hoy dt::after{content:" · hoy";font-size:12px}
-.visita .note{margin-top:16px;color:#b3aaa0;font-size:14px}
-.visita .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
+.visita{background:var(--bur2);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:start}
+.visita .lab{color:var(--pink)}
+.visita address{font:400 clamp(28px,3vw,42px)/1.15 Jost,sans-serif;font-style:normal;margin-top:26px}
+.visita .tel{display:inline-block;margin-top:18px;font:400 clamp(30px,3.4vw,48px) Jost,sans-serif;border-bottom:1px solid var(--pink)}
+.visita dl{margin-top:36px;border-top:1px solid rgba(255,255,255,.2)}
+.visita dl div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.visita dt{color:rgba(255,255,255,.65)}.visita dd{text-align:right}
+.visita dl div.hoy dt,.visita dl div.hoy dd{color:var(--pink)}.visita dl div.hoy dt::after{content:" · hoy";font-size:12px}
+.visita .note{margin-top:16px;color:rgba(255,255,255,.65);font-size:14px}
+.visita .btn.fill{background:#fff;border-color:#fff;color:var(--bur)}.visita .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
 .vimg{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
 .vimg figure{overflow:hidden}.vimg img{width:100%;height:100%;object-fit:cover}
 .vimg .big{grid-row:1/3;aspect-ratio:3/4}.vimg .small{aspect-ratio:1}
-.vimg .map{min-height:200px;filter:grayscale(1) invert(.9) contrast(.9)}.vimg .map iframe{width:100%;height:100%;border:0}
+.vimg .map{min-height:200px;filter:grayscale(1) contrast(.95)}.vimg .map iframe{width:100%;height:100%;border:0}
 @media(max-width:900px){.visita{grid-template-columns:1fr}.vimg .big{grid-row:auto;grid-column:1/-1;aspect-ratio:4/5}}
 </style>
 <section class="visita" id="visita">
@@ -238,17 +238,18 @@ header .btn{height:42px;padding:0 20px}
 </main>
 
 <style>
-footer{padding:clamp(70px,9vw,120px) var(--pad) calc(36px + env(safe-area-inset-bottom));text-align:center}
-footer .big{font:400 clamp(70px,16.5vw,280px)/.82 "Bodoni Moda",serif;letter-spacing:-.045em;text-transform:uppercase}
-footer .big i{display:block;font-size:.3em;color:var(--bur);letter-spacing:0;text-transform:none;margin-top:.25em}
+footer{background:var(--bur);color:#fff;padding:clamp(70px,9vw,120px) var(--pad) calc(36px + env(safe-area-inset-bottom));text-align:center}
+footer{overflow:hidden}footer .big{font:200 clamp(56px,13.5vw,240px)/.9 Jost,sans-serif;letter-spacing:.01em;text-transform:uppercase}
+footer .big i{display:block;font-size:.2em;color:var(--pink);font-style:normal;letter-spacing:.6em;letter-spacing:0;text-transform:none;margin-top:.25em}
 .social{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:46px}
-.social a{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px;border:1px solid var(--line);border-radius:99px;font:500 11px Inter;letter-spacing:.18em;text-transform:uppercase;transition:.3s}
-.social a:hover{background:var(--ink);color:var(--paper)}.social svg{width:18px;height:18px}
-footer p{color:var(--mut);font-size:12.5px;margin-top:34px}footer p a{border-bottom:1px solid}
-.flogo{width:min(260px,60vw);margin:0 auto 46px}
+.social a{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px;border:1px solid rgba(255,255,255,.4);border-radius:99px;font:500 11px Inter;letter-spacing:.18em;text-transform:uppercase;transition:.3s}
+.social a:hover{background:#fff;color:var(--bur)}.social svg{width:18px;height:18px}
+footer p{color:rgba(255,255,255,.7);font-size:12.5px;margin-top:34px}footer p a{border-bottom:1px solid}
+.flogo{width:min(260px,60vw);margin:0 auto 46px;border-radius:10px}
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;height:52px;padding:0 22px;border-radius:99px;background:var(--bur);color:#fff;font:500 12px Inter;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 16px 36px -14px rgba(21,19,17,.6);transform:translateY(160%);transition:transform .7s var(--out)}
 .fab.on{transform:none}.fab svg{width:17px;height:17px}
 </style>
+<div class="stripes" aria-hidden="true"></div>
 <footer><img class="flogo" src="img/logo.webp" alt="Logo de Fernando Barbershop" loading="lazy">
 <div class="big" aria-hidden="true">Fernando<i>Barbershop · Gijón</i></div>
 <div class="social">
@@ -264,31 +265,17 @@ footer p{color:var(--mut);font-size:12.5px;margin-top:34px}footer p a{border-bot
 <script>
 {
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
-/* carga: espera a las fotos de la portada */
-const heroImgs=$$('.hero img'),t0=performance.now(),tot=heroImgs.length;let done=0,shown=0,st=0;
-heroImgs.forEach(i=>{const f=()=>{done++};if(i.complete)f();else{i.addEventListener('load',f);i.addEventListener('error',f)}});
-const ln=$('#ln'),lb=$('#loader .bar i');
-const lt=setInterval(()=>{const el=performance.now()-t0,target=el>6000?100:Math.min(100,done/tot*100,el/12);shown+=(target-shown)*.18;if(target>=100&&shown>99)shown=100;
+/* carga: espera a la escena 3D */
+const t0=performance.now();let ready3d=false,shown=0;addEventListener('sceneready',()=>{ready3d=true});
+const ln=$('#ln'),lb=$('#loader .bar i'),htxt=$('.htxt');
+const lt=setInterval(()=>{const el=performance.now()-t0,target=(ready3d&&el>900)||el>7000?100:Math.min(92,el/30);shown+=(target-shown)*.16;if(target>=100&&shown>99)shown=100;
  ln.textContent=Math.round(shown);lb.style.transform=`scaleX(${shown/100})`;
  if(shown<100)return;clearInterval(lt);
- $('#loader').classList.add('out');setTimeout(()=>{document.body.classList.add('ready');st=performance.now()},250);setTimeout(()=>$('#loader').remove(),1300)},30);
-/* nube de fotos en 3D: entran desde el fondo, siguen al ratón y al bajar pasan junto a la cámara */
-const cloud=$('#cloud'),htxt=$('.htxt'),phs=$$('.ph',cloud);let mx=0,my=0,cx=0,cy=0;
-phs.forEach((p,i)=>{p._z=+p.dataset.z;p._d=i*.09});
-addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
-(function loop(t){
- const e=st?(t-st)/1000:0,sy=scrollY,vh=innerHeight,p=clamp(sy/vh);
- cx+=(mx-cx)*.06;cy+=(my-cy)*.06;
- if(sy<vh*1.2){
-  cloud.style.transform=`rotateY(${cx*7}deg) rotateX(${-cy*5}deg)`;
-  phs.forEach((ph,i)=>{const k=calm?1:(st?clamp((e-ph._d)/1.6):0),ek=1-Math.pow(1-k,4),fl=calm?0:Math.sin(t/1400+i)*6;
-   const z=ph._z-(1-ek)*1800+p*(700+ph._z);
-   ph.style.transform=`translate3d(${cx*ph._z*.04}px,${fl+cy*ph._z*.03}px,${z}px)`;ph.style.opacity=Math.min(ek,1-clamp((p-.45)/.4))});
-  htxt.style.transform=`translateY(${sy*.35}px) scale(${1-p*.08})`;htxt.style.opacity=1-clamp(p*1.4)}
- requestAnimationFrame(loop)})(0);
+ $('#loader').classList.add('out');setTimeout(()=>document.body.classList.add('ready'),250);setTimeout(()=>$('#loader').remove(),1300)},30);
+addEventListener('scroll',()=>{const y=scrollY,vh=innerHeight;if(y<vh*1.1){const p=Math.min(1,y/vh);htxt.style.transform=`translateY(${y*.3}px)`;htxt.style.opacity=1-Math.min(1,p*1.5)}},{passive:true});
 /* cabecera y botón de reserva */
 let last=0;const head=$('header'),fab=$('.fab');
-addEventListener('scroll',()=>{const y=scrollY;head.classList.toggle('solid',y>innerHeight*.8);head.classList.toggle('hide',y>last+2&&y>innerHeight);last=y;fab.classList.toggle('on',y>innerHeight*.7)},{passive:true});
+addEventListener('scroll',()=>{const y=scrollY;head.classList.toggle('hide',y>last+2&&y>innerHeight);last=y;fab.classList.toggle('on',y>innerHeight*.7)},{passive:true});
 /* apariciones */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
 $$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.07+'s';io.observe(el)});
@@ -320,5 +307,7 @@ if(!open){const nx=fest?null:T(d).find(([a])=>a>m);if(nx)sub='Cerrado · abre ho
 $$('.visita dl div').forEach(x=>{if(x.dataset.d.split(' ').includes(String(d)))x.classList.add('hoy')});
 }
 </script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="scene.js?v=11"></script>
 </body>
 </html>
