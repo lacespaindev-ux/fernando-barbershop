@@ -32,6 +32,18 @@ section{padding:clamp(90px,12vw,170px) var(--pad)}
 .ia{position:absolute;right:8px;bottom:8px;font:600 8px Inter;letter-spacing:.14em;color:#fff;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:9px}
 </style>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
+<style>
+@media(max-width:900px){
+section{padding-top:46px!important;padding-bottom:46px!important}.hero{padding:0!important}
+.hero{padding:0;height:88svh;min-height:600px}
+.wtrack{padding-top:30px;padding-bottom:30px}
+.facts{margin-top:30px}.mani .ph{margin-top:0}
+.carta .lst{margin-top:26px}
+.slider{margin-top:34px}.rnav{margin-top:26px}.rev .more{margin-top:22px}
+.vgrid{margin-top:30px;gap:22px}
+footer{padding-top:56px}
+}
+</style>
 </head>
 <body>
 
@@ -355,6 +367,6 @@ $$('.hrs div').forEach(x=>{if(x.dataset.d.split(' ').includes(String(d)))x.class
 }
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="scene.js?v=25"></script>
+<script type="module" src="scene.js?v=26"></script>
 </body>
 </html>
