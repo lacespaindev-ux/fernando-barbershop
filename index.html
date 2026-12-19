@@ -208,29 +208,32 @@ header .btn{height:42px;padding:0 20px}
 </section>
 
 <style>
-.rev{background:var(--bur);color:#fff;padding-inline:0;overflow:hidden}
-.rev .head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:30px;padding:0 var(--pad)}
+.rev{background:var(--bur);color:#fff;text-align:center;position:relative;overflow:hidden}
 .rev .lab{color:var(--pink)}.rev h2 i{color:var(--pink)}
-.scores{display:flex;gap:clamp(24px,4vw,60px)}
-.score{text-align:center}.score b{display:block;font:200 clamp(90px,11vw,170px)/.8 Jost,sans-serif;letter-spacing:-.03em}
-.score small{display:block;margin-top:14px;font:500 11px Inter;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.75)}
-.score .stars{color:#fff;display:block;margin-top:12px;letter-spacing:.2em}
-.lane{display:flex;gap:16px;width:max-content;margin-top:20px;animation:lane 60s linear infinite}
-.lane.r{animation-direction:reverse;animation-duration:70s}
-.lanes{margin-top:clamp(50px,6vw,80px)}.lanes:hover .lane{animation-play-state:paused}
-@keyframes lane{to{transform:translateX(-50%)}}
-.q{flex:none;width:min(78vw,380px);padding:26px 26px 22px;border-radius:20px;background:#fff;color:var(--ink);display:flex;flex-direction:column;gap:16px}
-.q .st{color:var(--bur);letter-spacing:.18em;font-size:13px}
-.q blockquote{font:300 20px/1.35 Jost,sans-serif}
-.q figcaption{margin-top:auto;font:500 10.5px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-.rev .more{padding:0 var(--pad);margin-top:34px;text-align:center;color:rgba(255,255,255,.75);font-size:14px}.rev .more a{color:#fff;border-bottom:1px solid var(--pink)}
-@media(max-width:900px){.rev .head{grid-template-columns:1fr}.scores{justify-content:flex-start}}
+.rev .big{position:absolute;left:50%;top:clamp(140px,16vw,190px);transform:translateX(-50%);font:200 clamp(260px,34vw,480px)/1 Jost,sans-serif;color:rgba(255,255,255,.035);pointer-events:none;letter-spacing:-.04em}
+.badges{display:flex;justify-content:center;gap:12px;margin-top:30px;flex-wrap:wrap}
+.badge{display:flex;align-items:center;gap:12px;padding:10px 18px 10px 12px;border:1px solid rgba(242,201,207,.35);border-radius:999px}
+.badge b{font:300 26px/1 Jost,sans-serif}.badge span{text-align:left;font:500 10px/1.5 Inter;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75)}.badge span i{display:block;font-style:normal;color:#fff;letter-spacing:.2em;font-size:11px}
+.slider{position:relative;max-width:900px;margin:clamp(50px,6vw,80px) auto 0;display:grid;touch-action:pan-y}
+.sl{grid-area:1/1;opacity:0;transform:translateY(16px);transition:opacity .7s,transform .9s var(--out);pointer-events:none}
+.sl.on{opacity:1;transform:none;pointer-events:auto}
+.sl blockquote{font:300 clamp(28px,3.6vw,52px)/1.18 Jost,sans-serif;letter-spacing:.005em}
+.sl blockquote::before{content:"“";display:block;font:200 90px/.6 Jost,sans-serif;color:var(--pink);margin-bottom:18px}
+.sl figcaption{margin-top:30px;font:500 10.5px Inter;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.sl figcaption b{display:block;font:400 18px Jost,sans-serif;letter-spacing:.04em;text-transform:none;color:#fff;margin-bottom:6px}
+.rnav{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:44px}
+.rnav .ar{width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:17px;cursor:pointer;transition:.3s}.rnav .ar:hover{background:#fff;color:var(--bur)}
+.dots{display:flex;gap:8px}.dots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.3);cursor:pointer;transition:width .5s var(--out),background .3s}.dots button.on{width:34px;background:#fff}
+.rev .more{margin-top:34px;color:rgba(255,255,255,.75);font-size:14px}.rev .more a{color:#fff;border-bottom:1px solid var(--pink)}
+@media(max-width:900px){.rnav .ar{display:none}.badges{flex-wrap:nowrap;gap:8px}.badge{padding:8px 12px 8px 10px;gap:8px}.badge b{font-size:20px}.badge span{font-size:8.5px;letter-spacing:.1em}.badge span i{font-size:9px;letter-spacing:.12em}.rev .big{top:auto;bottom:10%}}
 </style>
 <section class="rev" id="resenas">
-<div class="head"><div><p class="lab rv">Reseñas</p><h2 class="rv" style="margin-top:18px">Lo que dicen<br><i>en el sillón</i></h2></div>
-<div class="scores rv"><div class="score"><b>5,0</b><span class="stars">★★★★★</span><small>208 reseñas · Booksy</small></div><div class="score"><b>4,9</b><span class="stars">★★★★★</span><small>94 reseñas · Google</small></div></div></div>
-<div class="lanes"><div class="lane"><figure class="q"><span class="st">★★★★★</span><blockquote>«En las mejores manos sin duda, con Fernando es un acierto seguro.»</blockquote><figcaption>Alberto · Cliente verificado</figcaption></figure><figure class="q"><span class="st">★★★★★</span><blockquote>«Siempre con detalle en los cortes y perfeccionista. Tu peluquero de confianza sin duda.»</blockquote><figcaption>Fco Javier · Cliente verificado</figcaption></figure><figure class="q"><span class="st">★★★★★</span><blockquote>«Excelente servicio. Fernando es un fenómeno y mejor peluquero.»</blockquote><figcaption>Mino · Cliente verificado</figcaption></figure><figure class="q"><span class="st">★★★★★</span><blockquote>«Primera vez que voy y experiencia ideal, repetiré sin duda.»</blockquote><figcaption>Alejandro · Cliente verificado</figcaption></figure><figure class="q"><span class="st">★★★★★</span><blockquote>«Servicio de 10 y Fernando un crack.»</blockquote><figcaption>Pablo · Cliente verificado</figcaption></figure><figure class="q"><span class="st">★★★★★</span><blockquote>«En las mejores manos sin duda, con Fernando es un acierto seguro.»</blockquote><figcaption>Alberto · Cliente verificado</figcaption></figure><figure class="q"><span class="st">★★★★★</span><blockquote>«Siempre con detalle en los cortes y perfeccionista. Tu peluquero de confianza sin duda.»</blockquote><figcaption>Fco Javier · Cliente verificado</figcaption></figure><figure class="q"><span class="st">★★★★★</span><blockquote>«Excelente servicio. Fernando es un fenómeno y mejor peluquero.»</blockquote><figcaption>Mino · Cliente verificado</figcaption></figure><figure class="q"><span class="st">★★★★★</span><blockquote>«Primera vez que voy y experiencia ideal, repetiré sin duda.»</blockquote><figcaption>Alejandro · Cliente verificado</figcaption></figure><figure class="q"><span class="st">★★★★★</span><blockquote>«Servicio de 10 y Fernando un crack.»</blockquote><figcaption>Pablo · Cliente verificado</figcaption></figure></div><div class="lane r"><figure class="q"><span class="st">★★★★★</span><blockquote>«Excelente atención y servicio.»</blockquote><figcaption>Venancio · Cliente verificado</figcaption></figure><figure class="q"><span class="st">★★★★★</span><blockquote>«Perfecto en todo como siempre.»</blockquote><figcaption>Fco Javier · Cliente verificado</figcaption></figure><figure class="q"><span class="st">★★★★★</span><blockquote>«Todo de 10.»</blockquote><figcaption>Piotr · Cliente verificado</figcaption></figure><figure class="q"><span class="st">★★★★★</span><blockquote>«¡Perfecto!»</blockquote><figcaption>Jose · Cliente verificado</figcaption></figure><figure class="q"><span class="st">★★★★★</span><blockquote>«¡Excelente!»</blockquote><figcaption>Fran · Cliente verificado</figcaption></figure><figure class="q"><span class="st">★★★★★</span><blockquote>«Excelente atención y servicio.»</blockquote><figcaption>Venancio · Cliente verificado</figcaption></figure><figure class="q"><span class="st">★★★★★</span><blockquote>«Perfecto en todo como siempre.»</blockquote><figcaption>Fco Javier · Cliente verificado</figcaption></figure><figure class="q"><span class="st">★★★★★</span><blockquote>«Todo de 10.»</blockquote><figcaption>Piotr · Cliente verificado</figcaption></figure><figure class="q"><span class="st">★★★★★</span><blockquote>«¡Perfecto!»</blockquote><figcaption>Jose · Cliente verificado</figcaption></figure><figure class="q"><span class="st">★★★★★</span><blockquote>«¡Excelente!»</blockquote><figcaption>Fran · Cliente verificado</figcaption></figure></div></div>
-<p class="more rv">Reseñas de clientes verificados en Booksy. <a href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener">Leer todas ↗</a></p>
+<div class="big" aria-hidden="true">5,0</div>
+<p class="lab rv">Reseñas</p><h2 class="rv" style="margin-top:18px">Lo que dicen <i>en el sillón</i></h2>
+<div class="badges rv"><div class="badge"><b>5,0</b><span><i>★★★★★</i>208 en Booksy</span></div><div class="badge"><b>4,9</b><span><i>★★★★★</i>94 en Google</span></div></div>
+<div class="slider rv" id="slider"><figure class="sl on"><blockquote>En las mejores manos sin duda, con Fernando es un acierto seguro.</blockquote><figcaption><b>Alberto</b>Cliente verificado · Booksy</figcaption></figure><figure class="sl"><blockquote>Siempre con detalle en los cortes y perfeccionista. Tu peluquero de confianza sin duda.</blockquote><figcaption><b>Fco Javier</b>Cliente verificado · Booksy</figcaption></figure><figure class="sl"><blockquote>Excelente servicio. Fernando es un fenómeno y mejor peluquero.</blockquote><figcaption><b>Mino</b>Cliente verificado · Booksy</figcaption></figure><figure class="sl"><blockquote>Primera vez que voy y experiencia ideal, repetiré sin duda.</blockquote><figcaption><b>Alejandro</b>Cliente verificado · Booksy</figcaption></figure><figure class="sl"><blockquote>Servicio de 10 y Fernando un crack.</blockquote><figcaption><b>Pablo</b>Cliente verificado · Booksy</figcaption></figure><figure class="sl"><blockquote>Excelente atención y servicio.</blockquote><figcaption><b>Venancio</b>Cliente verificado · Booksy</figcaption></figure><figure class="sl"><blockquote>Perfecto en todo como siempre.</blockquote><figcaption><b>Fco Javier</b>Cliente verificado · Booksy</figcaption></figure><figure class="sl"><blockquote>Todo de 10.</blockquote><figcaption><b>Piotr</b>Cliente verificado · Booksy</figcaption></figure><figure class="sl"><blockquote>¡Perfecto!</blockquote><figcaption><b>Jose</b>Cliente verificado · Booksy</figcaption></figure><figure class="sl"><blockquote>¡Excelente!</blockquote><figcaption><b>Fran</b>Cliente verificado · Booksy</figcaption></figure></div>
+<div class="rnav"><button class="ar" id="rp" aria-label="Anterior">←</button><div class="dots" id="dots"><button aria-label="Reseña 1" class=on></button><button aria-label="Reseña 2"></button><button aria-label="Reseña 3"></button><button aria-label="Reseña 4"></button><button aria-label="Reseña 5"></button><button aria-label="Reseña 6"></button><button aria-label="Reseña 7"></button><button aria-label="Reseña 8"></button><button aria-label="Reseña 9"></button><button aria-label="Reseña 10"></button></div><button class="ar" id="rn" aria-label="Siguiente">→</button></div>
+<p class="more rv">Reseñas reales de clientes verificados. <a href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener">Leer las 208 ↗</a></p>
 </section>
 
 <style>
@@ -328,6 +331,12 @@ setTimeout(()=>{tr.scrollLeft=ks[1].offsetLeft-tr.clientWidth/2+ks[1].offsetWidt
 /* carta: la foto de la derecha cambia según el servicio */
 {const svs=$$('.sv'),ims=$$('.pane .fr img');const pick=i=>{svs.forEach((x,j)=>x.classList.toggle('on',j==i));ims.forEach((x,j)=>x.classList.toggle('on',j==i));const m=ims[i];$('#pcap').textContent=m.dataset.cap;$('#pnm').textContent=m.dataset.n+' · '+svs[i].querySelector('.du').textContent;$('#ppr').firstChild.textContent=m.dataset.p};
  svs.forEach((x,i)=>{x.addEventListener('pointerenter',()=>pick(i));x.addEventListener('focus',()=>pick(i))})}
+
+/* reseñas: una a una, con flechas, puntos, deslizar y paso automático */
+{const sl=$$('.sl'),ds=$$('#dots button');let k=0,tm;const go=i=>{k=(i+sl.length)%sl.length;sl.forEach((x,j)=>x.classList.toggle('on',j==k));ds.forEach((x,j)=>x.classList.toggle('on',j==k));clearInterval(tm);tm=setInterval(()=>go(k+1),6000)};
+ $('#rp').onclick=()=>go(k-1);$('#rn').onclick=()=>go(k+1);ds.forEach((d,i)=>d.onclick=()=>go(i));
+ let x0=null,y0=0;const S=$('#slider');S.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ S.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(k+(dx<0?1:-1));x0=null});go(0)}
 /* abierto o cerrado ahora (hora de Madrid) */
 const P=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',weekday:'short',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));
 const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(P.weekday),m=+P.hour*60+ +P.minute,fest=(P.month==='12'&&P.day==='25')||(P.month==='01'&&(P.day==='01'||P.day==='06'));
@@ -339,6 +348,6 @@ $$('.visita dl div').forEach(x=>{if(x.dataset.d.split(' ').includes(String(d)))x
 }
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="scene.js?v=21"></script>
+<script type="module" src="scene.js?v=22"></script>
 </body>
 </html>
