@@ -156,41 +156,49 @@ header .btn{height:42px;padding:0 20px}
 </section>
 
 <style>
-.carta{text-align:center}
-.carta>p.sub{max-width:520px;margin:20px auto 0;color:var(--mut)}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(44px,6vw,80px);text-align:left}
-.card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:30px;min-height:250px;padding:26px;border:1px solid var(--line);border-radius:20px;background:#fff;transition:transform .5s var(--out),box-shadow .5s,background .4s,color .4s;overflow:hidden}
-.card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(60,10,18,.45)}
-.card .ic{width:48px;height:48px;border-radius:50%;background:rgba(125,29,41,.08);color:var(--bur);display:grid;place-items:center}.card .ic svg{width:24px;height:24px}
-.card h3{font-size:clamp(20px,1.7vw,24px);font-weight:400;line-height:1.15;margin-top:18px}
-.card small{display:block;margin-top:6px;font:500 11px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
-.card .pr{display:flex;align-items:end;justify-content:space-between}
-.card .pr b{font:200 clamp(54px,5vw,76px)/.8 Jost,sans-serif;letter-spacing:-.02em}.card .pr b sup{font-size:.4em;vertical-align:top;margin-left:2px}
-.card .go{font:500 11px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--bur);opacity:0;transform:translateX(-8px);transition:.4s var(--out)}
-.card:hover .go{opacity:1;transform:none}
-.card.star{grid-column:span 2;background:var(--bur);color:#fff;border-color:var(--bur);min-height:320px}
-.card.star .ic{background:rgba(255,255,255,.14);color:#fff}.card.star small{color:rgba(255,255,255,.7)}.card.star .go{color:#fff;opacity:1;transform:none}
-.card.star::after{content:"El más pedido";position:absolute;right:22px;top:24px;font:500 10px Inter;letter-spacing:.18em;text-transform:uppercase;padding:6px 11px;border-radius:99px;background:#fff;color:var(--bur)}
-.card.star .pr b{font-size:clamp(80px,8vw,120px)}
-.carta .btn{margin-top:40px}
-@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{min-height:0;padding:18px;gap:18px;border-radius:16px}.card h3{font-size:17px}.card .pr b{font-size:46px}.card .go{display:none}.card .ic{width:40px;height:40px}.card.star{grid-column:span 2;min-height:210px}.card.star .go{display:block}.card.star .pr b{font-size:72px}.card.star::after{top:18px;right:16px}}
+.carta{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:start}
+.carta .lst{margin-top:clamp(36px,4vw,56px);border-top:1px solid var(--line)}
+.sv{position:relative;display:grid;grid-template-columns:1fr auto auto;align-items:baseline;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);transition:color .35s,padding .5s var(--out)}
+.sv .th{display:none}
+.sv .nm{font:300 clamp(24px,2.5vw,38px)/1.1 Jost,sans-serif;letter-spacing:.01em}
+.sv .nm em{font:500 9.5px Inter;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:var(--bur);border-radius:99px;padding:5px 9px;margin-left:12px;vertical-align:middle;font-style:normal}
+.sv .du{font:500 11px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.sv .pr{font:200 clamp(28px,2.6vw,40px)/1 Jost,sans-serif;min-width:2.6ch;text-align:right}.sv sup{font-size:.45em;vertical-align:top}
+.sv::before{content:"";position:absolute;left:0;top:50%;width:0;height:1px;background:var(--bur);transition:width .5s var(--out)}
+.sv.on,.sv:hover{color:var(--bur);padding-left:46px}.sv.on::before,.sv:hover::before{width:30px}
+.pane{position:sticky;top:110px}
+.pane .fr{position:relative;aspect-ratio:3/4;border-radius:999px 999px 18px 18px;overflow:hidden;background:var(--bur);box-shadow:0 40px 70px -40px rgba(60,10,18,.6)}
+.pane .fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .6s,transform 1.2s var(--out)}
+.pane .fr img.on{opacity:1;transform:none}
+.pane .fr::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(60,8,16,.85),transparent 45%)}
+.pane .cap{position:absolute;left:24px;right:24px;bottom:22px;z-index:2;color:#fff}
+.pane .cap b{display:block;font:300 clamp(22px,2vw,30px)/1.1 Jost,sans-serif}.pane .cap small{display:block;margin-top:6px;font:500 10.5px Inter;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+.seal{position:absolute;right:-18px;top:22%;z-index:3;width:120px;height:120px;border-radius:50%;background:var(--bur);color:#fff;display:grid;place-items:center;text-align:center;box-shadow:0 0 0 6px var(--paper),0 20px 40px -20px rgba(60,10,18,.7)}
+.seal b{font:200 46px/1 Jost,sans-serif}.seal sup{font-size:.45em;vertical-align:top}.seal small{display:block;font:500 9px Inter;letter-spacing:.2em;text-transform:uppercase;margin-top:2px;opacity:.8}
+.pane .btn{margin-top:22px;width:100%;justify-content:center}
+.carta .note{margin-top:18px;color:var(--mut);font-size:13px}
+@media(max-width:900px){.carta{grid-template-columns:1fr}.pane{display:none}
+ .sv{grid-template-columns:52px 1fr auto;grid-template-rows:auto auto;gap:2px 14px;padding:14px 0}.sv.on,.sv:hover{padding-left:0}.sv::before{display:none}
+ .sv .th{display:block;grid-row:1/3;width:52px;height:52px;border-radius:50%;object-fit:cover;align-self:center}
+ .sv .nm{font-size:20px}.sv .du{grid-column:2;font-size:10px}.sv .pr{grid-row:1/3;grid-column:3;align-self:center;font-size:30px}.sv .nm em{display:none}}
 </style>
 <section class="carta" id="carta">
-<p class="lab rv">Servicios y precios</p><h2 class="rv" style="margin-top:18px">La <i>carta</i></h2>
-<p class="sub rv">Elige servicio y reserva tu hora en Booksy. Se aceptan tarjetas.</p>
-<div class="cards">
-<a class="card rv star" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><div><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 15.5 20 3M16 15.5 4 3"/><circle cx="6.5" cy="18" r="3"/><circle cx="17.5" cy="18" r="3"/></g></svg></span><h3>Corte de pelo</h3><small>30 min</small></div><div class="pr"><b>15<sup>€</sup></b><span class="go">Reservar →</span></div></a>
-<a class="card rv star" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><div><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9.5 22h5l-.6-4 .8-1.4h-5.4l.8 1.4zM7.8 15.6h8.4c0-4.6-1.3-10-4.2-12.1C9.1 5.6 7.8 11 7.8 15.6z"/></svg></span><h3>Corte y arreglo de barba</h3><small>1 h</small></div><div class="pr"><b>28<sup>€</sup></b><span class="go">Reservar →</span></div></a>
-<a class="card rv" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><div><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2.5 9.5h19c-.6 5.2-4 8-9.5 8s-8.9-2.8-9.5-8zM8.5 18.2h7V20h-7z"/></svg></span><h3>Corte, lavado y peinado</h3><small>30 min</small></div><div class="pr"><b>17<sup>€</sup></b><span class="go">Reservar →</span></div></a>
-<a class="card rv" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><div><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9.5 22h5l-.6-4 .8-1.4h-5.4l.8 1.4zM7.8 15.6h8.4c0-4.6-1.3-10-4.2-12.1C9.1 5.6 7.8 11 7.8 15.6z"/></svg></span><h3>Corte, lavado y barba</h3><small>1 h</small></div><div class="pr"><b>30<sup>€</sup></b><span class="go">Reservar →</span></div></a>
-<a class="card rv" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><div><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2.2 15.2c4.5-1.1 13.3-1.1 18.3 0 1.2.3 1.2 1.8 0 2.1-5 1.1-13.8 1.1-18.3 0-.9-.3-.9-1.8 0-2.1zM14.6 14.1l5.1-9.8 2 1-5 9.3z"/></svg></span><h3>Afeitado</h3><small>30 min</small></div><div class="pr"><b>15<sup>€</sup></b><span class="go">Reservar →</span></div></a>
-<a class="card rv" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><div><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9.5 22h5l-.6-4 .8-1.4h-5.4l.8 1.4zM7.8 15.6h8.4c0-4.6-1.3-10-4.2-12.1C9.1 5.6 7.8 11 7.8 15.6z"/></svg></span><h3>Corte de barba</h3><small>30 min</small></div><div class="pr"><b>13<sup>€</sup></b><span class="go">Reservar →</span></div></a>
-<a class="card rv" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><div><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2.5 9.5h19c-.6 5.2-4 8-9.5 8s-8.9-2.8-9.5-8zM8.5 18.2h7V20h-7z"/></svg></span><h3>Lavado y peinado</h3><small>30 min</small></div><div class="pr"><b>13<sup>€</sup></b><span class="go">Reservar →</span></div></a>
-<a class="card rv" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><div><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2.5 9.5h19c-.6 5.2-4 8-9.5 8s-8.9-2.8-9.5-8zM8.5 18.2h7V20h-7z"/></svg></span><h3>Color</h3><small>1 h</small></div><div class="pr"><b>21<sup>€</sup></b><span class="go">Reservar →</span></div></a>
-<a class="card rv" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener"><div><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2.2 15.2c4.5-1.1 13.3-1.1 18.3 0 1.2.3 1.2 1.8 0 2.1-5 1.1-13.8 1.1-18.3 0-.9-.3-.9-1.8 0-2.1zM14.6 14.1l5.1-9.8 2 1-5 9.3z"/></svg></span><h3>Retoque de cuello o patillas</h3><small>15 min</small></div><div class="pr"><b>10<sup>€</sup></b><span class="go">Reservar →</span></div></a>
+<div><p class="lab rv">Servicios y precios</p><h2 class="rv" style="margin-top:18px">La <i>carta</i></h2>
+<div class="lst">
+<a class="sv rv on" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener" data-i="0"><img class="th" src="img/fade.webp" alt="" loading="lazy"><span class="nm">Corte de pelo<em>Top</em></span><span class="du">30 min</span><span class="pr">15<sup>€</sup></span></a>
+<a class="sv rv" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener" data-i="1"><img class="th" src="img/barba.webp" alt="" loading="lazy"><span class="nm">Corte y arreglo de barba<em>Top</em></span><span class="du">1 h</span><span class="pr">28<sup>€</sup></span></a>
+<a class="sv rv" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener" data-i="2"><img class="th" src="img/canas.webp" alt="" loading="lazy"><span class="nm">Corte, lavado y peinado</span><span class="du">30 min</span><span class="pr">17<sup>€</sup></span></a>
+<a class="sv rv" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener" data-i="3"><img class="th" src="img/sillon.webp" alt="" loading="lazy"><span class="nm">Corte, lavado y barba</span><span class="du">1 h</span><span class="pr">30<sup>€</sup></span></a>
+<a class="sv rv" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener" data-i="4"><img class="th" src="img/ia-afeitado.webp" alt="" loading="lazy"><span class="nm">Afeitado</span><span class="du">30 min</span><span class="pr">15<sup>€</sup></span></a>
+<a class="sv rv" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener" data-i="5"><img class="th" src="img/barba.webp" alt="" loading="lazy"><span class="nm">Corte de barba</span><span class="du">30 min</span><span class="pr">13<sup>€</sup></span></a>
+<a class="sv rv" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener" data-i="6"><img class="th" src="img/platino.webp" alt="" loading="lazy"><span class="nm">Lavado y peinado</span><span class="du">30 min</span><span class="pr">13<sup>€</sup></span></a>
+<a class="sv rv" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener" data-i="7"><img class="th" src="img/platino.webp" alt="" loading="lazy"><span class="nm">Color</span><span class="du">1 h</span><span class="pr">21<sup>€</sup></span></a>
+<a class="sv rv" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener" data-i="8"><img class="th" src="img/raya.webp" alt="" loading="lazy"><span class="nm">Retoque de cuello o patillas</span><span class="du">15 min</span><span class="pr">10<sup>€</sup></span></a>
 </div>
-<a class="btn fill rv" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener">Ver horas libres</a>
+<p class="note rv">Toca un servicio para ver las horas libres en Booksy. Se aceptan tarjetas.</p></div>
+<div class="pane rv"><div class="fr"><img src="img/fade.webp" alt="" loading="lazy" class="on" data-cap="Degradado con textura" data-p="15" data-n="Corte de pelo"><img src="img/barba.webp" alt="" loading="lazy" class="" data-cap="Corte y barba completa" data-p="28" data-n="Corte y arreglo de barba"><img src="img/canas.webp" alt="" loading="lazy" class="" data-cap="Corte con volumen" data-p="17" data-n="Corte, lavado y peinado"><img src="img/sillon.webp" alt="" loading="lazy" class="" data-cap="El servicio completo" data-p="30" data-n="Corte, lavado y barba"><img src="img/ia-afeitado.webp" alt="" loading="lazy" class="" data-cap="Afeitado con navaja · imagen IA" data-p="15" data-n="Afeitado"><img src="img/barba.webp" alt="" loading="lazy" class="" data-cap="Barba perfilada" data-p="13" data-n="Corte de barba"><img src="img/platino.webp" alt="" loading="lazy" class="" data-cap="Lavado y peinado" data-p="13" data-n="Lavado y peinado"><img src="img/platino.webp" alt="" loading="lazy" class="" data-cap="Color · platino" data-p="21" data-n="Color"><img src="img/raya.webp" alt="" loading="lazy" class="" data-cap="Retoque y perfilado" data-p="10" data-n="Retoque de cuello o patillas"><div class="cap"><b id="pcap">Degradado con textura</b><small id="pnm">Corte de pelo · 30 min</small></div></div>
+<div class="seal"><div><b id="ppr">15<sup>€</sup></b><small>precio</small></div></div>
+<a class="btn fill" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener">Reservar este servicio</a></div>
 </section>
 
 <style>
@@ -310,6 +318,10 @@ let sx=null,sl=0;tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse
 addEventListener('pointermove',e=>{if(sx!==null)tr.scrollLeft=sl-(e.clientX-sx)});
 addEventListener('pointerup',()=>{if(sx===null)return;sx=null;tr.style.scrollSnapType=''});
 setTimeout(()=>{tr.scrollLeft=ks[1].offsetLeft-tr.clientWidth/2+ks[1].offsetWidth/2;upd()},60);
+
+/* carta: la foto de la derecha cambia según el servicio */
+{const svs=$$('.sv'),ims=$$('.pane .fr img');const pick=i=>{svs.forEach((x,j)=>x.classList.toggle('on',j==i));ims.forEach((x,j)=>x.classList.toggle('on',j==i));const m=ims[i];$('#pcap').textContent=m.dataset.cap;$('#pnm').textContent=m.dataset.n+' · '+svs[i].querySelector('.du').textContent;$('#ppr').firstChild.textContent=m.dataset.p};
+ svs.forEach((x,i)=>{x.addEventListener('pointerenter',()=>pick(i));x.addEventListener('focus',()=>pick(i))})}
 /* abierto o cerrado ahora (hora de Madrid) */
 const P=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',weekday:'short',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));
 const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(P.weekday),m=+P.hour*60+ +P.minute,fest=(P.month==='12'&&P.day==='25')||(P.month==='01'&&(P.day==='01'||P.day==='06'));
@@ -321,6 +333,6 @@ $$('.visita dl div').forEach(x=>{if(x.dataset.d.split(' ').includes(String(d)))x
 }
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="scene.js?v=13"></script>
+<script type="module" src="scene.js?v=20"></script>
 </body>
 </html>
