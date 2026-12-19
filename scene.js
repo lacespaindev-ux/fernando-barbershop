@@ -59,11 +59,12 @@ function hero(){
   const cam=new THREE.PerspectiveCamera(30,1,.1,100);
   const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(-3,5,6);scene.add(key);
   const rim=new THREE.DirectionalLight(0xff8a9a,2.2);rim.position.set(4,-1,-5);scene.add(rim);
+  /* posiciones relativas al encuadre (−1…1), para que se vean en cualquier ancho */
   const E=emblem(),items=[
-    {o:E.G,d:[-4.55,1.25,0],m:[-1.15,2.95,0],s:1.05,ms:.68,sp:.35,flat:1},
-    {o:brush(),d:[4.15,1.35,.4],m:[1.25,2.6,0],s:1.2,ms:.8,sp:-.45},
-    {o:bowl(),d:[4.35,-1.45,-.3],m:[-1.15,-3.35,0],s:1.05,ms:.75,sp:.3},
-    {o:razor(),d:[-3.35,-1.85,.5],m:[1.15,-3.35,0],s:1.0,ms:.75,sp:-.3,flat:1}];
+    {o:E.G,d:[-.83,.44,0],m:[-.5,.6,0],s:1.05,ms:.68,sp:.35,flat:1},
+    {o:brush(),d:[.76,.4,.4],m:[.55,.6,0],s:1.2,ms:.8,sp:-.45},
+    {o:bowl(),d:[.78,-.42,-.3],m:[-.5,-.74,0],s:1.05,ms:.75,sp:.3},
+    {o:razor(),d:[-.66,-.55,.5],m:[.5,-.76,0],s:1.0,ms:.75,sp:-.3,flat:1}];
   items.forEach((it,i)=>{const g=new THREE.Group();g.add(it.o);scene.add(g);it.g=g;it.d0=i*.12;it.ph=i*1.7});
   let W=1,H=1,narrow=false,live=false,vis=true,go=false,t0=0,mx=0,my=0,sx=0,sy=0,spin0=-1,armed=true;
   function size(){W=host.clientWidth;H=host.clientHeight;narrow=W/H<.9;r.setPixelRatio(DPR);r.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
@@ -77,9 +78,10 @@ function hero(){
     if(p<.002&&spin0>=0&&t-spin0>1800){armed=true;spin0=-1}
     const spin=spin0>=0?io3(clamp((t-spin0)/1500))*Math.PI*2:0;
     sx+=(mx-sx)*.05;sy+=(my-sy)*.05;
-    cam.position.set(sx*.6,-sy*.4-p*2.2,narrow?17:12.5);cam.lookAt(0,-p*2.2,0);
-    items.forEach(it=>{const k=calm?1:clamp((e-it.d0)/1.4),ek=1-Math.pow(1-k,4),P=narrow?it.m:it.d,s=(narrow?it.ms:it.s)*ek;
-      it.g.position.set(P[0]*(1+(1-ek)*.6),P[1]+Math.sin(e*.9+it.ph)*.12,P[2]-(1-ek)*6);
+    const dist=narrow?17:12.5,hh=Math.tan(Math.PI/12)*dist,hw=hh*cam.aspect,fit=narrow?Math.min(1,cam.aspect/.5):Math.min(1,cam.aspect/1.55);
+    cam.position.set(sx*.6,-sy*.4-p*2.2,dist);cam.lookAt(0,-p*2.2,0);
+    items.forEach(it=>{const k=calm?1:clamp((e-it.d0)/1.4),ek=1-Math.pow(1-k,4),P=narrow?it.m:it.d,s=(narrow?it.ms:it.s)*ek*fit;
+      it.g.position.set(P[0]*hw*(1+(1-ek)*.6),P[1]*hh+Math.sin(e*.9+it.ph)*.12,P[2]-(1-ek)*6);
       it.g.scale.setScalar(Math.max(.001,s));
       it.g.rotation.set(Math.sin(e*.6+it.ph)*.18+sy*.2,(calm?0:(it.flat?Math.sin(e*.55+it.ph)*.55:e*it.sp))+(1-ek)*-3+spin+sx*.35,Math.sin(e*.5+it.ph)*.08)});
     const c=(t/1000)%3.6/3.6,snip=calm?0:Math.max(sm(0,.06,c)*(1-sm(.08,.16,c)),spin0>=0?Math.sin(Math.PI*clamp((t-spin0)/1500)):0);
