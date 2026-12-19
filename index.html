@@ -106,7 +106,6 @@ header .btn{height:42px;padding:0 20px}
 <h1><span class="t1"><b>Fernando</b></span><span class="t2"><b>Barbershop</b></span></h1><div class="rule"></div>
 <div class="hsub"><p>Corte, barba y afeitado a la antigua, con el detalle de siempre. Caballeros y niños, con cita previa.</p>
 <div class="row"><a class="btn fill" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener">Reservar cita</a><a class="btn" href="#carta">Ver precios</a></div></div></div>
-<div class="hfoot lab"><a href="#visita" class="now" id="now"><i></i><span>Horario</span></a><span class="hide-m">985 15 21 13</span><a href="#resenas"><span class="stars">★★★★★</span> 5,0 · 208 reseñas</a></div>
 </section>
 <div class="stripes" aria-hidden="true"></div>
 
@@ -115,17 +114,24 @@ header .btn{height:42px;padding:0 20px}
 .mani .lab{color:var(--pink)}
 .say{font:300 clamp(30px,3.6vw,56px)/1.12 Jost,sans-serif;letter-spacing:.01em;margin-top:26px}
 .say span{opacity:.18;transition:opacity .4s}.say span.lit{opacity:1}.say em{color:var(--pink);font-style:normal;font-weight:500}
-.mani .pics{position:relative;height:clamp(420px,46vw,640px)}
-.mani .pics figure{position:absolute;overflow:hidden}
-.mani .pics img{width:100%;height:100%;object-fit:cover}
-.mani .pics .a{left:0;top:0;width:66%;height:72%}.mani .pics .b{right:0;bottom:0;width:52%;height:52%;border:8px solid var(--bur2)}
+.mani .ph{position:relative;justify-self:end;width:min(100%,440px)}
+.mani .ph figure{aspect-ratio:3/4;border-radius:999px 999px 16px 16px;overflow:hidden;box-shadow:0 50px 80px -40px rgba(0,0,0,.6);outline:1px solid rgba(242,201,207,.35);outline-offset:14px}
+.mani .ph img{width:100%;height:100%;object-fit:cover}
+.mani .ph .seal2{position:absolute;left:-34px;bottom:12%;width:118px;height:118px;border-radius:50%;background:var(--paper);color:var(--bur);display:grid;place-items:center;text-align:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);animation:spin 26s linear infinite}
+.mani .ph .seal2 svg{width:100%;height:100%;position:absolute;inset:0}.mani .ph .seal2 b{animation:spin 26s linear infinite reverse;display:grid;place-items:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;border-top:1px solid rgba(242,201,207,.25)}
+.facts div{padding:20px 16px 0 0}.facts div+div{padding-left:18px;border-left:1px solid rgba(242,201,207,.25)}
+.facts b{display:block;font:300 clamp(20px,1.8vw,26px)/1.1 Jost,sans-serif}.facts small{display:block;margin-top:6px;font:500 10px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--pink)}
+@media(max-width:900px){.mani .ph{justify-self:center;width:86%;margin-top:10px}.mani .ph .seal2{left:-22px;width:96px;height:96px}.facts b{font-size:18px}.facts div+div{padding-left:12px}.facts small{font-size:9px;letter-spacing:.12em}}
 @media(max-width:900px){.mani{grid-template-columns:1fr}}
 </style>
 <section class="mani" id="casa">
 <div><p class="lab rv">La casa</p>
 <p class="say" data-words>Un barbero, un sillón y el tiempo que necesite tu corte. Aquí se viene <em>con cita</em> y se sale como tiene que ser: con el cuello limpio, la barba en su sitio y ganas de volver.</p>
-<p class="rv" style="margin-top:34px;color:rgba(255,255,255,.7);max-width:460px">Fernando dos Santos está al frente de la barbería de la calle Julio y sigue formándose en escuelas y ferias del sector para traer técnicas nuevas a Gijón.</p></div>
-<div class="pics"><figure class="a rv"><img src="img/formacion.webp" alt="Fernando cortando en una formación" loading="lazy" data-par></figure><figure class="b rv"><img src="img/ia-afeitado.webp" alt="" loading="lazy" data-par><span class="ia">IA</span></figure></div>
+<div class="facts rv"><div><b>Caballeros y niños</b><small>Todas las edades</small></div><div><b>Solo con cita</b><small>Sin esperas</small></div><div><b>Formación continua</b><small>Técnicas nuevas</small></div></div></div>
+<div class="ph rv"><figure><img src="img/ia-degradado.webp" alt="Degradado a máquina" loading="lazy"></figure>
+<div class="seal2" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="cr" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text font-family="Inter" font-size="9.5" letter-spacing="3.2" fill="#7d1d29" font-weight="600"><textPath href="#cr">BARBERÍA · CALLE JULIO · GIJÓN ·</textPath></text></svg><b><svg viewBox="0 0 120 120" style="position:static;width:40px;height:40px"><g fill="#7d1d29"><rect x="19" y="18" width="6" height="12"/><rect x="28" y="18" width="6" height="26"/><rect x="37" y="18" width="6" height="40"/><rect x="46" y="18" width="6" height="53"/><rect x="55" y="18" width="6" height="67"/><rect x="64" y="18" width="6" height="59"/><rect x="73" y="18" width="6" height="46"/><rect x="82" y="18" width="6" height="32"/><rect x="91" y="18" width="6" height="18"/></g><g fill="none" stroke="#fbf8f5" stroke-width="12" stroke-linecap="round"><path d="M16 14L84 92M104 14L36 92"/></g><g fill="none" stroke="#7d1d29" stroke-width="6" stroke-linecap="round"><path d="M16 14L84 92M104 14L36 92"/><circle cx="90" cy="100" r="11"/><circle cx="30" cy="100" r="11"/></g></svg></b></div></div>
 </section>
 
 <style>
@@ -328,11 +334,11 @@ const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(P.weekday),m=+P.hour
 const T=x=>x===0?[]:x===6?[[540,840]]:[[570,810],[960,1200]],f=v=>Math.floor(v/60)+':'+String(v%60).padStart(2,'0');
 let open=false,sub='';if(!fest)for(const[a,b]of T(d))if(m>=a&&m<b){open=true;sub='Abierto · hasta las '+f(b)}
 if(!open){const nx=fest?null:T(d).find(([a])=>a>m);if(nx)sub='Cerrado · abre hoy a las '+f(nx[0]);else for(let i=1;i<8;i++){const n=(d+i)%7;if(T(n).length){sub='Cerrado · abre '+(i===1?'mañana':['el domingo','el lunes','el martes','el miércoles','el jueves','el viernes','el sábado'][n])+' a las '+f(T(n)[0][0]);break}}}
-[$('#now'),$('#now2')].forEach(el=>{el.classList.toggle('open',open);$('span',el).textContent=sub});
+[$('#now'),$('#now2')].filter(Boolean).forEach(el=>{el.classList.toggle('open',open);$('span',el).textContent=sub});
 $$('.visita dl div').forEach(x=>{if(x.dataset.d.split(' ').includes(String(d)))x.classList.add('hoy')});
 }
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="scene.js?v=20"></script>
+<script type="module" src="scene.js?v=21"></script>
 </body>
 </html>
