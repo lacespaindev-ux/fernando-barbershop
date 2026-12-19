@@ -86,7 +86,7 @@ header .btn{height:42px;padding:0 20px}
 @media(max-width:900px){header nav a:not(.btn){display:none}.logo svg{width:28px;height:28px}}
 </style>
 <header><a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><path d="M4 6h2v6l-2-3zM8 6h2v10l-2-3zM12 6h2v14l-2-3zM26 6h2v14l-2 3zM30 6h2v10l-2 3zM34 6h2v6l-2 3zM16 6h2v15h-2zM22 6h2v15h-2z" opacity=".55"/></g><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l20 22M34 6L14 28"/><circle cx="11" cy="32" r="4"/><circle cx="29" cy="32" r="4"/></g></svg><span>Fernando<small>Barbershop</small></span></a>
-<nav><a href="#trabajos">Trabajos</a><a href="#carta">Precios</a><a href="#resenas">Reseñas</a><a href="#visita">Visítanos</a><a class="btn fill" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener">Reservar</a></nav></header>
+<nav><a href="#trabajos">Trabajos</a><a href="#carta">Precios</a><a href="#cita">Cita</a><a href="#resenas">Reseñas</a><a href="#visita">Visítanos</a><a class="btn fill" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener">Reservar</a></nav></header>
 
 <main id="top">
 <style>
@@ -221,6 +221,29 @@ header .btn{height:42px;padding:0 20px}
 <a class="btn fill" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener">Reservar este servicio</a></div>
 </section>
 
+<style>
+.cita{background:var(--paper);color:var(--ink);text-align:center;border-top:1px solid var(--line)}
+.cita .lab{color:var(--bur)}
+.wiz{max-width:520px;margin:clamp(30px,4vw,50px) auto 0;text-align:left}
+.wz-ph{width:min(220px,56%);aspect-ratio:4/5;margin:0 auto 26px;border-radius:999px 999px 14px 14px;overflow:hidden;box-shadow:0 30px 50px -30px rgba(60,10,18,.55);position:relative}
+.wz-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.wz-crumb{font:500 10px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);min-height:14px;text-align:center}
+.wz-q{font:300 clamp(28px,3vw,38px)/1.15 Jost,sans-serif;text-align:center;margin:10px 0 22px}.wz-q i{font-style:normal;color:var(--bur);font-weight:500}
+.wz-step{animation:wz .5s var(--out)}@keyframes wz{from{opacity:0;transform:translateY(12px)}}
+.wz-opt{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:17px 20px;margin-bottom:10px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:400 17px Jost,sans-serif;cursor:pointer;text-align:left;transition:border-color .25s,background .25s,transform .25s}
+.wz-opt:hover,.wz-opt:focus-visible{border-color:var(--bur);transform:translateX(4px)}
+.wz-opt small{margin-left:auto;font:500 12px Inter;color:var(--mut)}.wz-opt::after{content:"›";font-size:22px;line-height:1;color:var(--bur)}
+.wz-res{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+.wz-res .pr{font:200 54px/1 Jost,sans-serif;color:var(--bur);margin:6px 0 2px}.wz-res .pr sup{font-size:.4em;vertical-align:top}
+.wz-res .du{font:500 10.5px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.wz-res .btns{display:grid;gap:10px;margin-top:22px}.wz-res .btn{justify-content:center;width:100%}
+.wz-res .st{margin-top:16px;font-size:13px;color:var(--mut)}
+.wz-nav{display:flex;justify-content:center;gap:22px;margin-top:16px;font-size:13px}.wz-nav button{background:none;border:0;color:var(--mut);border-bottom:1px solid currentColor;padding:0 0 2px;cursor:pointer;font:inherit}
+</style>
+<section class="cita" id="cita">
+<p class="lab rv">Pide tu cita en tres toques</p><h2 class="rv" style="margin-top:18px">Tu cita, <i>sin vueltas</i></h2>
+<div class="wiz rv"><div class="wz-ph"><img id="wzimg" src="img/sillon.webp" alt=""></div><div id="wzbox"></div></div>
+</section>
 <style>
 .rev{background:var(--bur);color:#fff;text-align:center;position:relative;overflow:hidden}
 .rev .lab{color:var(--pink)}.rev h2 i{color:var(--pink)}
@@ -357,6 +380,36 @@ setTimeout(()=>{tr.scrollLeft=ks[1].offsetLeft-tr.clientWidth/2+ks[1].offsetWidt
  $('#rp').onclick=()=>go(k-1);$('#rn').onclick=()=>go(k+1);ds.forEach((d,i)=>d.onclick=()=>go(i));
  let x0=null,y0=0;const S=$('#slider');S.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
  S.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(k+(dx<0?1:-1));x0=null});go(0)}
+
+/* cita en tres toques */
+{const B='https://fernandobarbershop.booksy.com/';
+const R=(n,p,d,img)=>({r:{n,p,d,img}});
+const T={q:'¿Qué estás <i>buscando</i>?',img:'sillon',o:[
+ ['Corte de pelo',{c:'Corte de pelo',q:'¿Para <i>quién</i> es el corte?',img:'fade',o:[
+   ['Caballero',{c:'Corte · Caballero',q:'¿Solo corte o también <i>barba</i>?',img:'raya',o:[
+     ['Solo corte',R('Corte de pelo',15,'30 min','fade')],
+     ['Corte y barba',R('Corte y arreglo de barba',28,'1 h','barba')],
+     ['Corte, lavado y peinado',R('Corte, lavado y peinado',17,'30 min','canas')],
+     ['Corte, lavado y barba',R('Corte, lavado y barba',30,'1 h','sillon')]]}],
+   ['Niño',R('Corte de pelo · niño',15,'30 min','fade')]]}],
+ ['Barba',{c:'Barba',q:'¿Qué le hacemos a la <i>barba</i>?',img:'barba',o:[
+   ['Arreglo de barba',R('Corte de barba',13,'30 min','barba')],
+   ['Afeitado a navaja',R('Afeitado',15,'30 min','ia-afeitado')],
+   ['Retoque de cuello o patillas',R('Retoque de cuello o patillas',10,'15 min','raya')]]}],
+ ['Color',R('Color',21,'1 h','platino')],
+ ['Lavado y peinado',R('Lavado y peinado',13,'30 min','platino')]]};
+const box=$('#wzbox'),img=$('#wzimg');let path=[];
+const setImg=n=>{if(!img.src.endsWith(n+'.webp')){img.style.opacity=0;setTimeout(()=>{img.src='img/'+n+'.webp';img.style.opacity=1},220)}};
+const node=()=>path.reduce((a,i)=>a.o[i][1],T);
+const crumb=()=>{let a=T,c=[];path.forEach(i=>{c.push(a.o[i][0]);a=a.o[i][1]});return c.join(' · ')};
+function draw(){const n=node();box.innerHTML='';const w=document.createElement('div');w.className='wz-step';
+ if(n.r){setImg(n.r.img);const st=($('#now span')||{}).textContent||'';
+  w.innerHTML=`<p class="wz-crumb">${crumb()}</p><p class="wz-q">Tu cita: <i>${n.r.n.toLowerCase()}</i></p><div class="wz-res"><div class="pr">${n.r.p}<sup>€</sup></div><div class="du">${n.r.d} · con Fernando</div><div class="btns"><a class="btn fill" href="${B}" target="_blank" rel="noopener">Elegir hora en Booksy</a><a class="btn" href="tel:+34985152113">Llamar · 985 15 21 13</a></div><p class="st">${st?st.charAt(0)+st.slice(1).toLowerCase()+'. ':''}L–V 9:30–13:30 y 16:00–20:00 · sáb 9:00–14:00</p></div>`}
+ else{setImg(n.img);w.innerHTML=`<p class="wz-crumb">${crumb()||'Paso 1 de 3'}</p><p class="wz-q">${n.q}</p>`;
+  n.o.forEach(([t,v],i)=>{const b=document.createElement('button');b.className='wz-opt';b.innerHTML=t+(v.r?`<small>${v.r.p} €</small>`:'');b.onclick=()=>{path.push(i);draw()};w.appendChild(b)})}
+ if(path.length){const nv=document.createElement('div');nv.className='wz-nav';nv.innerHTML='<button data-a="b">Volver</button><button data-a="r">Empezar de nuevo</button>';nv.onclick=e=>{const a=e.target.dataset.a;if(!a)return;a==='b'?path.pop():path=[];draw()};w.appendChild(nv)}
+ box.appendChild(w)}
+draw();document.addEventListener('statusready',()=>{if(node().r)draw()})}
 /* abierto o cerrado ahora (hora de Madrid) */
 const P=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',weekday:'short',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));
 const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(P.weekday),m=+P.hour*60+ +P.minute,fest=(P.month==='12'&&P.day==='25')||(P.month==='01'&&(P.day==='01'||P.day==='06'));
@@ -364,10 +417,10 @@ const T=x=>x===0?[]:x===6?[[540,840]]:[[570,810],[960,1200]],f=v=>Math.floor(v/6
 let open=false,sub='';if(!fest)for(const[a,b]of T(d))if(m>=a&&m<b){open=true;sub='Abierto · hasta las '+f(b)}
 if(!open){const nx=fest?null:T(d).find(([a])=>a>m);if(nx)sub='Cerrado · abre hoy a las '+f(nx[0]);else for(let i=1;i<8;i++){const n=(d+i)%7;if(T(n).length){sub='Cerrado · abre '+(i===1?'mañana':['el domingo','el lunes','el martes','el miércoles','el jueves','el viernes','el sábado'][n])+' a las '+f(T(n)[0][0]);break}}}
 [$('#now'),$('#now2')].filter(Boolean).forEach(el=>{el.classList.toggle('open',open);$('span',el).textContent=sub});
-$$('.hrs div').forEach(x=>{if(x.dataset.d.split(' ').includes(String(d)))x.classList.add('hoy')});
+document.dispatchEvent(new Event('statusready'));$$('.hrs div').forEach(x=>{if(x.dataset.d.split(' ').includes(String(d)))x.classList.add('hoy')});
 }
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="scene.js?v=27"></script>
+<script type="module" src="scene.js?v=28"></script>
 </body>
 </html>
