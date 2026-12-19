@@ -237,31 +237,38 @@ header .btn{height:42px;padding:0 20px}
 </section>
 
 <style>
-.visita{background:var(--paper);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:start}
+.visita{background:var(--paper);color:var(--ink)}
 .visita .lab{color:var(--bur)}
-.visita address{font:400 clamp(28px,3vw,42px)/1.15 Jost,sans-serif;font-style:normal;margin-top:26px}
-.visita .tel{display:inline-block;margin-top:18px;font:400 clamp(30px,3.4vw,48px) Jost,sans-serif;border-bottom:1px solid var(--bur)}
-.visita dl{margin-top:36px;border-top:1px solid var(--line)}
-.visita dl div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)}
-.visita dt{color:var(--mut)}.visita dd{text-align:right}
-.visita dl div.hoy dt,.visita dl div.hoy dd{color:var(--bur);font-weight:500}.visita dl div.hoy dt::after{content:" · hoy";font-size:12px}
-.visita .note{margin-top:16px;color:var(--mut);font-size:14px}
-.visita .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
-.vimg{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
-.vimg figure{overflow:hidden}.vimg img{width:100%;height:100%;object-fit:cover}
-.vimg .big{grid-row:1/3;aspect-ratio:3/4}.vimg .small{aspect-ratio:1}
-.vimg .map{min-height:200px;filter:grayscale(1) contrast(.95)}.vimg .map iframe{width:100%;height:100%;border:0}
-@media(max-width:900px){.visita{grid-template-columns:1fr}.vimg .big{grid-row:auto;grid-column:1/-1;aspect-ratio:4/5}}
+.vhead{text-align:center}.vhead p.sub{margin-top:14px;color:var(--mut)}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center;max-width:1100px;margin:clamp(40px,5vw,70px) auto 0}
+.vph{position:relative;aspect-ratio:4/5;border-radius:999px 999px 18px 18px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(60,10,18,.5)}
+.vph img{width:100%;height:100%;object-fit:cover}
+.vph .now{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap;background:#fff;color:var(--ink);padding:11px 18px;border-radius:99px;font:500 10.5px Inter;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.vcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,36px);box-shadow:0 30px 60px -45px rgba(60,10,18,.45)}
+.vrow{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
+.vrow:first-child{padding-top:0}
+.ic{width:44px;height:44px;border-radius:50%;background:rgba(125,29,41,.08);color:var(--bur);display:grid;place-items:center}.ic svg{width:20px;height:20px}
+.vrow small{display:block;font:500 10px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:5px}
+.vrow .v{font:400 20px/1.3 Jost,sans-serif}.vrow a.v{color:var(--bur)}
+.hrs{display:grid;gap:2px;margin-top:2px}
+.hrs div{display:flex;justify-content:space-between;gap:12px;padding:7px 10px;margin:0 -10px;border-radius:10px;font-size:14.5px}
+.hrs dt{color:var(--mut);white-space:nowrap}.hrs dd{text-align:right}
+.hrs div.hoy{background:rgba(125,29,41,.07)}.hrs div.hoy dt,.hrs div.hoy dd{color:var(--bur);font-weight:500}.hrs div.hoy dt::after{content:"  hoy";font-size:9px;letter-spacing:.16em;text-transform:uppercase;margin-left:6px;padding:2px 7px;border-radius:99px;background:var(--bur);color:#fff;vertical-align:2px}
+.vnote{margin-top:14px;color:var(--mut);font-size:12.5px}
+.vbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.vbtns .btn{justify-content:center;width:100%}.vbtns .btn.fill{grid-column:1/-1}
+@media(max-width:900px){.vgrid{grid-template-columns:1fr}.vph{aspect-ratio:1/1;border-radius:999px 999px 18px 18px;width:100%}.vrow .v{font-size:18px}}
 </style>
 <section class="visita" id="visita">
-<div><p class="lab rv">Visítanos</p><h2 class="rv" style="margin-top:18px">Calle <i>Julio</i> 45</h2>
-<address class="rv">C/ Julio, 45, bajo<br>33209 Gijón</address>
-<a class="tel rv" href="tel:+34985152113">985 15 21 13</a>
-<p class="rv lab" style="margin-top:24px"><span class="now" id="now2"><i></i><span>—</span></span></p>
-<dl class="rv"><div data-d="1 2 3 4 5"><dt>Lunes a viernes</dt><dd>9:30 – 13:30 · 16:00 – 20:00</dd></div><div data-d="6"><dt>Sábado</dt><dd>9:00 – 14:00</dd></div><div data-d="0"><dt>Domingo</dt><dd>Cerrado</dd></div></dl>
-<p class="note rv">Solo con cita previa. Cerrado el 25 de diciembre, el 1 y el 6 de enero.</p>
-<div class="row rv"><a class="btn fill" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener">Reservar cita</a><a class="btn" href="tel:+34985152113">Llamar</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Fernando+Barbershop+Calle+Julio+45+Gij%C3%B3n" target="_blank" rel="noopener">Cómo llegar</a></div></div>
-<div class="vimg"><figure class="big rv"><img src="img/exterior.webp" alt="Fachada de Fernando Barbershop" loading="lazy" data-par></figure><figure class="small rv"><img src="img/placa.webp" alt="Placa de la barbería" loading="lazy"></figure><div class="map rv"><iframe title="Mapa de Fernando Barbershop" loading="lazy" src="https://www.google.com/maps?q=Calle+Julio+45,+33209+Gij%C3%B3n&z=16&output=embed"></iframe></div></div>
+<div class="vhead"><p class="lab rv">Visítanos</p><h2 class="rv" style="margin-top:18px">Calle <i>Julio</i> 45</h2><p class="sub rv">Barbería en Gijón. Solo con cita previa.</p></div>
+<div class="vgrid">
+<figure class="vph rv"><img src="img/exterior.webp" alt="Fachada de Fernando Barbershop" loading="lazy"><span class="now" id="now2"><i></i><span>—</span></span></figure>
+<div class="vcard rv">
+<div class="vrow"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><div><small>Dirección</small><a class="v" href="https://www.google.com/maps/search/?api=1&query=Fernando+Barbershop+Calle+Julio+45+Gij%C3%B3n" target="_blank" rel="noopener" style="color:var(--ink)">C/ Julio, 45, bajo · 33209 Gijón</a></div></div>
+<div class="vrow"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><div><small>Teléfono</small><a class="v" href="tel:+34985152113">985 15 21 13</a></div></div>
+<div class="vrow" style="border:0;padding-bottom:0"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i><div><small>Horario</small><dl class="hrs"><div data-d="1 2 3 4 5"><dt>Lun – Vie</dt><dd>9:30–13:30<br>16:00–20:00</dd></div><div data-d="6"><dt>Sábado</dt><dd>9:00–14:00</dd></div><div data-d="0"><dt>Domingo</dt><dd>Cerrado</dd></div></dl><p class="vnote">Cerrado el 25 de diciembre, el 1 y el 6 de enero.</p></div></div>
+<div class="vbtns"><a class="btn fill" href="https://fernandobarbershop.booksy.com/" target="_blank" rel="noopener">Reservar cita</a><a class="btn" href="tel:+34985152113">Llamar</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Fernando+Barbershop+Calle+Julio+45+Gij%C3%B3n" target="_blank" rel="noopener">Cómo llegar</a></div>
+</div></div>
 </section>
 </main>
 
@@ -344,10 +351,10 @@ const T=x=>x===0?[]:x===6?[[540,840]]:[[570,810],[960,1200]],f=v=>Math.floor(v/6
 let open=false,sub='';if(!fest)for(const[a,b]of T(d))if(m>=a&&m<b){open=true;sub='Abierto · hasta las '+f(b)}
 if(!open){const nx=fest?null:T(d).find(([a])=>a>m);if(nx)sub='Cerrado · abre hoy a las '+f(nx[0]);else for(let i=1;i<8;i++){const n=(d+i)%7;if(T(n).length){sub='Cerrado · abre '+(i===1?'mañana':['el domingo','el lunes','el martes','el miércoles','el jueves','el viernes','el sábado'][n])+' a las '+f(T(n)[0][0]);break}}}
 [$('#now'),$('#now2')].filter(Boolean).forEach(el=>{el.classList.toggle('open',open);$('span',el).textContent=sub});
-$$('.visita dl div').forEach(x=>{if(x.dataset.d.split(' ').includes(String(d)))x.classList.add('hoy')});
+$$('.hrs div').forEach(x=>{if(x.dataset.d.split(' ').includes(String(d)))x.classList.add('hoy')});
 }
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="scene.js?v=22"></script>
+<script type="module" src="scene.js?v=23"></script>
 </body>
 </html>
